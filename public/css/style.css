@@ -1,0 +1,206 @@
+/* --- Basic Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Soft pink gradient background */
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    overflow: hidden;
+}
+
+/* --- Container --- */
+/* --- Container --- */
+.container {
+    text-align: center;
+    /* --- UPDATED: Cute Pink Gradient Container --- */
+    background: linear-gradient(135deg, #fff5f8 0%, #ffe6ec 100%);
+    padding: 2.5rem;
+    border-radius: 30px;
+    /* --- UPDATED: Softer Shadow --- */
+    box-shadow: 0 10px 30px rgba(255, 117, 140, 0.15);
+    width: 90%;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* --- UPDATED: Border to complement the background --- */
+    border: 2px solid #ffccd5;
+}
+
+/* --- Added Photo Section --- */
+.couple-photo {
+    margin-bottom: 4rem;
+}
+
+.couple-photo img {
+    /* Set width to fill the container and a fixed height for a landscape aspect ratio */
+    width: 100%;
+    max-width: 250px; /* Adjust this to control how large the photo is */
+    height: auto; /* Maintains the landscape aspect ratio */
+    
+    /* Rounded corners for a polished look, not a circle */
+    border-radius: 10px; 
+    
+    /* Ensure the image scales correctly if you change dimensions later */
+    object-fit: contain; 
+    
+    border: 5px solid #fff;
+    box-shadow: 0 4px 15px rgba(230, 141, 214, 0.3);
+}
+
+/* --- Image/Gif --- */
+.banner-gif {
+    margin-bottom: 1rem;
+}
+
+.banner-gif img {
+    max-width: 200px; /* Reduced size slightly to accommodate photo */
+    height: auto;
+    border-radius: 15px;
+}
+
+/* --- Headings --- */
+h1 {
+    font-size: 1.8rem; /* Slightly smaller to fit */
+    color: #333;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+/* --- Buttons Area --- */
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    min-height: 60px;
+}
+
+/* --- Buttons General --- */
+button {
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+button p {
+    margin: 0;
+    pointer-events: none;
+}
+
+/* --- Specific Button Styles --- */
+#yes-button {
+    background-color: #ff758c;
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 117, 140, 0.3);
+    min-width: 100px;
+}
+
+#yes-button:hover {
+    background-color: #ff5e78;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 117, 140, 0.4);
+}
+
+#no-button {
+    background-color: #e0e0e0;
+    color: #555;
+    min-width: 100px;
+}
+
+#no-button:hover {
+    background-color: #d5d5d5;
+}
+
+/* --- Messages --- */
+.message {
+    display: none; /* Hidden by default */
+}
+
+#success-message {
+    font-size: 1.5rem;
+    color: #ff758c;
+    margin-top: 1rem;
+}
+/* --- Single Photo Styling --- */
+.photo-container {
+    margin-bottom: 1rem;
+}
+#fireworksCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Allows clicking through the canvas to buttons */
+    z-index: 10; /* Adjust this to sit behind your message but over background */
+}
+
+/* Ensure container is above the canvas */
+.container {
+    position: relative;
+    z-index: 20; 
+}
+.photo-container img {
+    width: 100%;
+    max-width: 300px; /* Adjusted for better proportion */
+    height: auto;
+    border-radius: 15px;
+    border: 5px solid #fff;
+    box-shadow: 0 4px 15px rgba(230, 141, 214, 0.3);
+}
+
+/* --- Fireworks Container --- */
+#fireworks-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Allows clicking through them */
+    z-index: 9999;
+    display: none; /* Hidden by default */
+}
+
+/* --- Style the fireworks image (downloaded from internet) --- */
+.firework-gif {
+    position: absolute;
+    width: 200px; /* Size of firework animation */
+}
+/* --- Responsive Design --- */
+@media (max-width: 480px) {
+    .container {
+        padding: 1.5rem;
+    }
+    
+    h1 {
+        font-size: 1.3rem;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    .couple-photo img {
+        width: 100px;
+        height: 100px;
+    }
+}
